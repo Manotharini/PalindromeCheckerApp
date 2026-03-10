@@ -16,6 +16,7 @@ public class PalindromeCheckerApp {
         uc7DequePalindromeCheck();
         uc8LinkedListPalindromeCheck();
         uc9RecursivePalindromeCheck();
+        uc10CaseInsensitiveSpaceIgnoredPalindrome();
     }
 
     // UC1: Application Entry & Welcome Message
@@ -204,6 +205,8 @@ public class PalindromeCheckerApp {
         } else {
             System.out.println(word + " is NOT a Palindrome");
         }
+
+        System.out.println();
     }
 
     static boolean isPalindromeRecursive(String word, int start, int end){
@@ -216,5 +219,21 @@ public class PalindromeCheckerApp {
         }
 
         return isPalindromeRecursive(word, start + 1, end - 1);
+    }
+
+    // UC10: Case-Insensitive & Space-Ignored Palindrome Checker
+    static void uc10CaseInsensitiveSpaceIgnoredPalindrome(){
+        String word = "Never Odd Or Even";
+
+        String processed = word.replaceAll("\\s+", "").toLowerCase();
+        String reversed = new StringBuilder(processed).reverse().toString();
+
+        System.out.println("UC10 Result:");
+
+        if(processed.equals(reversed)){
+            System.out.println("\"" + word + "\" is a Palindrome (ignoring case and spaces)");
+        } else {
+            System.out.println("\"" + word + "\" is NOT a Palindrome");
+        }
     }
 }
