@@ -18,15 +18,16 @@ public class PalindromeCheckerApp {
         uc9RecursivePalindromeCheck();
         uc10CaseInsensitiveSpaceIgnoredPalindrome();
         uc11ObjectOrientedPalindromeService();
+        uc12StrategyPatternPalindrome();
     }
 
-    // UC1: Application Entry & Welcome Message
+    // UC1
     static void uc1WelcomeMessage(){
         System.out.println("Welcome to Palindrome Checker");
         System.out.println();
     }
 
-    // UC2: Print a Hardcoded Palindrome Result
+    // UC2
     static void uc2HardcodedPalindromeResult(){
         String word = "madam";
         System.out.println("UC2 Result:");
@@ -34,23 +35,21 @@ public class PalindromeCheckerApp {
         System.out.println();
     }
 
-    // UC3: Palindrome Check Using String Reverse
+    // UC3
     static void uc3StringReversePalindromeCheck(){
         String word = "madam";
         String reversed = new StringBuilder(word).reverse().toString();
 
         System.out.println("UC3 Result:");
-
         if(word.equals(reversed)){
             System.out.println(word + " is a Palindrome");
         } else {
             System.out.println(word + " is NOT a Palindrome");
         }
-
         System.out.println();
     }
 
-    // UC4: Character Array Based Palindrome Check
+    // UC4
     static void uc4CharArrayPalindromeCheck(){
         String word = "madam";
         char[] chars = word.toCharArray();
@@ -69,52 +68,43 @@ public class PalindromeCheckerApp {
         }
 
         System.out.println("UC4 Result:");
-
         if(isPalindrome){
             System.out.println(word + " is a Palindrome");
         } else {
             System.out.println(word + " is NOT a Palindrome");
         }
-
         System.out.println();
     }
 
-    // UC5: Stack-Based Palindrome Checker
+    // UC5
     static void uc5StackPalindromeCheck(){
         String word = "madam";
         Stack<Character> stack = new Stack<>();
 
-        for(int i = 0; i < word.length(); i++){
-            stack.push(word.charAt(i));
+        for(char c : word.toCharArray()){
+            stack.push(c);
         }
 
         String reversed = "";
-
         while(!stack.isEmpty()){
-            reversed = reversed + stack.pop();
+            reversed += stack.pop();
         }
 
         System.out.println("UC5 Result:");
-
-        if(word.equals(reversed)){
-            System.out.println(word + " is a Palindrome");
-        } else {
-            System.out.println(word + " is NOT a Palindrome");
-        }
-
+        System.out.println(word.equals(reversed) ? word+" is a Palindrome" : word+" is NOT a Palindrome");
         System.out.println();
     }
 
-    // UC6: Queue + Stack Based Palindrome Check
+    // UC6
     static void uc6QueueStackPalindromeCheck(){
         String word = "madam";
 
         Stack<Character> stack = new Stack<>();
         Queue<Character> queue = new LinkedList<>();
 
-        for(int i = 0; i < word.length(); i++){
-            stack.push(word.charAt(i));
-            queue.add(word.charAt(i));
+        for(char c : word.toCharArray()){
+            stack.push(c);
+            queue.add(c);
         }
 
         boolean isPalindrome = true;
@@ -127,23 +117,17 @@ public class PalindromeCheckerApp {
         }
 
         System.out.println("UC6 Result:");
-
-        if(isPalindrome){
-            System.out.println(word + " is a Palindrome");
-        } else {
-            System.out.println(word + " is NOT a Palindrome");
-        }
-
+        System.out.println(isPalindrome ? word+" is a Palindrome" : word+" is NOT a Palindrome");
         System.out.println();
     }
 
-    // UC7: Deque-Based Optimized Palindrome Checker
+    // UC7
     static void uc7DequePalindromeCheck(){
         String word = "madam";
         Deque<Character> deque = new ArrayDeque<>();
 
-        for(int i = 0; i < word.length(); i++){
-            deque.addLast(word.charAt(i));
+        for(char c : word.toCharArray()){
+            deque.addLast(c);
         }
 
         boolean isPalindrome = true;
@@ -156,23 +140,17 @@ public class PalindromeCheckerApp {
         }
 
         System.out.println("UC7 Result:");
-
-        if(isPalindrome){
-            System.out.println(word + " is a Palindrome");
-        } else {
-            System.out.println(word + " is NOT a Palindrome");
-        }
-
+        System.out.println(isPalindrome ? word+" is a Palindrome" : word+" is NOT a Palindrome");
         System.out.println();
     }
 
-    // UC8: Linked List Based Palindrome Checker
+    // UC8
     static void uc8LinkedListPalindromeCheck(){
         String word = "madam";
         LinkedList<Character> list = new LinkedList<>();
 
-        for(int i = 0; i < word.length(); i++){
-            list.add(word.charAt(i));
+        for(char c : word.toCharArray()){
+            list.add(c);
         }
 
         boolean isPalindrome = true;
@@ -185,93 +163,147 @@ public class PalindromeCheckerApp {
         }
 
         System.out.println("UC8 Result:");
-
-        if(isPalindrome){
-            System.out.println(word + " is a Palindrome");
-        } else {
-            System.out.println(word + " is NOT a Palindrome");
-        }
-
+        System.out.println(isPalindrome ? word+" is a Palindrome" : word+" is NOT a Palindrome");
         System.out.println();
     }
 
-    // UC9: Recursive Palindrome Checker
+    // UC9
     static void uc9RecursivePalindromeCheck(){
         String word = "madam";
 
         System.out.println("UC9 Result:");
-
-        if(isPalindromeRecursive(word, 0, word.length() - 1)){
+        if(isPalindromeRecursive(word,0,word.length()-1)){
             System.out.println(word + " is a Palindrome");
-        } else {
+        }else{
             System.out.println(word + " is NOT a Palindrome");
         }
-
         System.out.println();
     }
 
-    static boolean isPalindromeRecursive(String word, int start, int end){
-        if(start >= end){
-            return true;
-        }
-
-        if(word.charAt(start) != word.charAt(end)){
-            return false;
-        }
-
-        return isPalindromeRecursive(word, start + 1, end - 1);
+    static boolean isPalindromeRecursive(String word,int start,int end){
+        if(start>=end) return true;
+        if(word.charAt(start)!=word.charAt(end)) return false;
+        return isPalindromeRecursive(word,start+1,end-1);
     }
 
-    // UC10: Case-Insensitive & Space-Ignored Palindrome Checker
+    // UC10
     static void uc10CaseInsensitiveSpaceIgnoredPalindrome(){
         String word = "Never Odd Or Even";
 
-        String processed = word.replaceAll("\\s+", "").toLowerCase();
+        String processed = word.replaceAll("\\s+","").toLowerCase();
         String reversed = new StringBuilder(processed).reverse().toString();
 
         System.out.println("UC10 Result:");
-
-        if(processed.equals(reversed)){
-            System.out.println("\"" + word + "\" is a Palindrome (ignoring case and spaces)");
-        } else {
-            System.out.println("\"" + word + "\" is NOT a Palindrome");
-        }
-
+        System.out.println(processed.equals(reversed) ? "\""+word+"\" is a Palindrome" : "\""+word+"\" is NOT a Palindrome");
         System.out.println();
     }
 
-    // UC11: Object-Oriented Palindrome Service
+    // UC11
     static void uc11ObjectOrientedPalindromeService(){
         String word = "madam";
-
         PalindromeChecker checker = new PalindromeChecker();
 
         System.out.println("UC11 Result:");
+        System.out.println(checker.checkPalindrome(word) ? word+" is a Palindrome" : word+" is NOT a Palindrome");
+        System.out.println();
+    }
 
-        if(checker.checkPalindrome(word)){
-            System.out.println(word + " is a Palindrome");
-        } else {
-            System.out.println(word + " is NOT a Palindrome");
-        }
+    // UC12 - Strategy Pattern
+    static void uc12StrategyPatternPalindrome(){
+
+        String word = "madam";
+
+        PalindromeStrategy strategy;
+
+        // choose algorithm dynamically
+        strategy = new StackStrategy();   // can change to new DequeStrategy()
+
+        PalindromeContext context = new PalindromeContext(strategy);
+
+        System.out.println("UC12 Result:");
+        System.out.println(context.check(word) ? word+" is a Palindrome" : word+" is NOT a Palindrome");
     }
 }
 
-// Separate service class demonstrating encapsulation
-class PalindromeChecker {
 
+// UC11 helper class
+class PalindromeChecker{
     public boolean checkPalindrome(String word){
+
         Stack<Character> stack = new Stack<>();
 
-        for(int i = 0; i < word.length(); i++){
-            stack.push(word.charAt(i));
+        for(char c:word.toCharArray()){
+            stack.push(c);
         }
 
-        String reversed = "";
-
+        String reversed="";
         while(!stack.isEmpty()){
-            reversed += stack.pop();
+            reversed+=stack.pop();
         }
 
         return word.equals(reversed);
+    }
+}
+
+
+/* Strategy Pattern Components */
+
+// Strategy Interface
+interface PalindromeStrategy{
+    boolean isPalindrome(String word);
+}
+
+// Stack Strategy
+class StackStrategy implements PalindromeStrategy{
+
+    public boolean isPalindrome(String word){
+
+        Stack<Character> stack=new Stack<>();
+
+        for(char c:word.toCharArray()){
+            stack.push(c);
+        }
+
+        String reversed="";
+        while(!stack.isEmpty()){
+            reversed+=stack.pop();
+        }
+
+        return word.equals(reversed);
+    }
+}
+
+// Deque Strategy
+class DequeStrategy implements PalindromeStrategy{
+
+    public boolean isPalindrome(String word){
+
+        Deque<Character> deque=new ArrayDeque<>();
+
+        for(char c:word.toCharArray()){
+            deque.addLast(c);
+        }
+
+        while(deque.size()>1){
+            if(deque.removeFirst()!=deque.removeLast()){
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
+
+// Context class
+class PalindromeContext{
+
+    private PalindromeStrategy strategy;
+
+    public PalindromeContext(PalindromeStrategy strategy){
+        this.strategy=strategy;
+    }
+
+    public boolean check(String word){
+        return strategy.isPalindrome(word);
     }
 }
