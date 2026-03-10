@@ -1,6 +1,8 @@
 import java.util.Stack;
 import java.util.Queue;
 import java.util.LinkedList;
+import java.util.Deque;
+import java.util.ArrayDeque;
 
 public class PalindromeCheckerApp {
 
@@ -11,6 +13,7 @@ public class PalindromeCheckerApp {
         uc4CharArrayPalindromeCheck();
         uc5StackPalindromeCheck();
         uc6QueueStackPalindromeCheck();
+        uc7DequePalindromeCheck();
     }
 
     // UC1: Application Entry & Welcome Message
@@ -120,6 +123,35 @@ public class PalindromeCheckerApp {
         }
 
         System.out.println("UC6 Result:");
+
+        if(isPalindrome){
+            System.out.println(word + " is a Palindrome");
+        } else {
+            System.out.println(word + " is NOT a Palindrome");
+        }
+
+        System.out.println();
+    }
+
+    // UC7: Deque-Based Optimized Palindrome Checker
+    static void uc7DequePalindromeCheck(){
+        String word = "madam";
+        Deque<Character> deque = new ArrayDeque<>();
+
+        for(int i = 0; i < word.length(); i++){
+            deque.addLast(word.charAt(i));
+        }
+
+        boolean isPalindrome = true;
+
+        while(deque.size() > 1){
+            if(deque.removeFirst() != deque.removeLast()){
+                isPalindrome = false;
+                break;
+            }
+        }
+
+        System.out.println("UC7 Result:");
 
         if(isPalindrome){
             System.out.println(word + " is a Palindrome");
