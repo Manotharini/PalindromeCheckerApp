@@ -14,6 +14,7 @@ public class PalindromeCheckerApp {
         uc5StackPalindromeCheck();
         uc6QueueStackPalindromeCheck();
         uc7DequePalindromeCheck();
+        uc8LinkedListPalindromeCheck();
     }
 
     // UC1: Application Entry & Welcome Message
@@ -152,6 +153,35 @@ public class PalindromeCheckerApp {
         }
 
         System.out.println("UC7 Result:");
+
+        if(isPalindrome){
+            System.out.println(word + " is a Palindrome");
+        } else {
+            System.out.println(word + " is NOT a Palindrome");
+        }
+
+        System.out.println();
+    }
+
+    // UC8: Linked List Based Palindrome Checker
+    static void uc8LinkedListPalindromeCheck(){
+        String word = "madam";
+        LinkedList<Character> list = new LinkedList<>();
+
+        for(int i = 0; i < word.length(); i++){
+            list.add(word.charAt(i));
+        }
+
+        boolean isPalindrome = true;
+
+        while(list.size() > 1){
+            if(!list.removeFirst().equals(list.removeLast())){
+                isPalindrome = false;
+                break;
+            }
+        }
+
+        System.out.println("UC8 Result:");
 
         if(isPalindrome){
             System.out.println(word + " is a Palindrome");
