@@ -1,4 +1,6 @@
 import java.util.Stack;
+import java.util.Queue;
+import java.util.LinkedList;
 
 public class PalindromeCheckerApp {
 
@@ -8,6 +10,7 @@ public class PalindromeCheckerApp {
         uc3StringReversePalindromeCheck();
         uc4CharArrayPalindromeCheck();
         uc5StackPalindromeCheck();
+        uc6QueueStackPalindromeCheck();
     }
 
     // UC1: Application Entry & Welcome Message
@@ -36,6 +39,7 @@ public class PalindromeCheckerApp {
         } else {
             System.out.println(word + " is NOT a Palindrome");
         }
+
         System.out.println();
     }
 
@@ -86,6 +90,38 @@ public class PalindromeCheckerApp {
         System.out.println("UC5 Result:");
 
         if(word.equals(reversed)){
+            System.out.println(word + " is a Palindrome");
+        } else {
+            System.out.println(word + " is NOT a Palindrome");
+        }
+
+        System.out.println();
+    }
+
+    // UC6: Queue + Stack Based Palindrome Check
+    static void uc6QueueStackPalindromeCheck(){
+        String word = "madam";
+
+        Stack<Character> stack = new Stack<>();
+        Queue<Character> queue = new LinkedList<>();
+
+        for(int i = 0; i < word.length(); i++){
+            stack.push(word.charAt(i));
+            queue.add(word.charAt(i));
+        }
+
+        boolean isPalindrome = true;
+
+        while(!stack.isEmpty()){
+            if(stack.pop() != queue.remove()){
+                isPalindrome = false;
+                break;
+            }
+        }
+
+        System.out.println("UC6 Result:");
+
+        if(isPalindrome){
             System.out.println(word + " is a Palindrome");
         } else {
             System.out.println(word + " is NOT a Palindrome");
