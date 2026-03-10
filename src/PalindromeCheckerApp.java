@@ -15,6 +15,7 @@ public class PalindromeCheckerApp {
         uc6QueueStackPalindromeCheck();
         uc7DequePalindromeCheck();
         uc8LinkedListPalindromeCheck();
+        uc9RecursivePalindromeCheck();
     }
 
     // UC1: Application Entry & Welcome Message
@@ -188,5 +189,32 @@ public class PalindromeCheckerApp {
         } else {
             System.out.println(word + " is NOT a Palindrome");
         }
+
+        System.out.println();
+    }
+
+    // UC9: Recursive Palindrome Checker
+    static void uc9RecursivePalindromeCheck(){
+        String word = "madam";
+
+        System.out.println("UC9 Result:");
+
+        if(isPalindromeRecursive(word, 0, word.length() - 1)){
+            System.out.println(word + " is a Palindrome");
+        } else {
+            System.out.println(word + " is NOT a Palindrome");
+        }
+    }
+
+    static boolean isPalindromeRecursive(String word, int start, int end){
+        if(start >= end){
+            return true;
+        }
+
+        if(word.charAt(start) != word.charAt(end)){
+            return false;
+        }
+
+        return isPalindromeRecursive(word, start + 1, end - 1);
     }
 }
