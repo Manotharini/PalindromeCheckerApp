@@ -17,6 +17,7 @@ public class PalindromeCheckerApp {
         uc8LinkedListPalindromeCheck();
         uc9RecursivePalindromeCheck();
         uc10CaseInsensitiveSpaceIgnoredPalindrome();
+        uc11ObjectOrientedPalindromeService();
     }
 
     // UC1: Application Entry & Welcome Message
@@ -235,5 +236,42 @@ public class PalindromeCheckerApp {
         } else {
             System.out.println("\"" + word + "\" is NOT a Palindrome");
         }
+
+        System.out.println();
+    }
+
+    // UC11: Object-Oriented Palindrome Service
+    static void uc11ObjectOrientedPalindromeService(){
+        String word = "madam";
+
+        PalindromeChecker checker = new PalindromeChecker();
+
+        System.out.println("UC11 Result:");
+
+        if(checker.checkPalindrome(word)){
+            System.out.println(word + " is a Palindrome");
+        } else {
+            System.out.println(word + " is NOT a Palindrome");
+        }
+    }
+}
+
+// Separate service class demonstrating encapsulation
+class PalindromeChecker {
+
+    public boolean checkPalindrome(String word){
+        Stack<Character> stack = new Stack<>();
+
+        for(int i = 0; i < word.length(); i++){
+            stack.push(word.charAt(i));
+        }
+
+        String reversed = "";
+
+        while(!stack.isEmpty()){
+            reversed += stack.pop();
+        }
+
+        return word.equals(reversed);
     }
 }
